@@ -9,55 +9,49 @@ import {
 
 export default function Sidebar() {
   return (
-    <div
-      className="bg-dark text-white vh-100 shadow"
-      style={{ width: "260px" }}
-    >
-
+    <div className="w-full md:w-[260px] bg-gray-900 text-white min-h-screen shadow-lg">
       {/* Menu */}
-      <div className="p-3">
-        <ul className="nav flex-column">
-
-          <li className="nav-item mb-2">
+      <div className="p-4">
+        <ul className="flex flex-col gap-2">
+          <li>
             <Link
               to="/dashboard"
-              className="nav-link text-white d-flex align-items-center gap-3 rounded py-2 px-3"
+              className="flex items-center gap-3 rounded-lg px-4 py-3 text-white hover:bg-gray-800 transition-all duration-200"
             >
               <FaHome />
-              Dashboard
+              <span>Dashboard</span>
             </Link>
           </li>
 
-          <li className="nav-item mb-2">
+          <li>
             <Link
               to="/dashboard/addPost"
-              className="nav-link text-white d-flex align-items-center gap-3 rounded py-2 px-3"
+              className="flex items-center gap-3 rounded-lg px-4 py-3 text-white hover:bg-gray-800 transition-all duration-200"
             >
               <FaPlusCircle />
-              Add Post
+              <span>Add Post</span>
             </Link>
           </li>
 
-          <li className="nav-item mb-2">
+          <li>
             <Link
               to="/dashboard/user"
-              className="nav-link text-white d-flex align-items-center gap-3 rounded py-2 px-3"
+              className="flex items-center gap-3 rounded-lg px-4 py-3 text-white hover:bg-gray-800 transition-all duration-200"
             >
               <FaUsers />
-              All Users
+              <span>All Users</span>
             </Link>
           </li>
 
-          <li className="nav-item mb-2">
+          <li>
             <Link
               to="/dashboard/allPost"
-              className="nav-link text-white d-flex align-items-center gap-3 rounded py-2 px-3"
+              className="flex items-center gap-3 rounded-lg px-4 py-3 text-white hover:bg-gray-800 transition-all duration-200"
             >
               <FaClipboardList />
-              All Posts
+              <span>All Posts</span>
             </Link>
           </li>
-
         </ul>
       </div>
     </div>

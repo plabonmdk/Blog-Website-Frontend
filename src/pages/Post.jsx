@@ -1,170 +1,148 @@
-import React, { useState } from "react";
-import { useParams } from "react-router";
+import React, { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router";
+import axios from "axios";
 import Swal from "sweetalert2";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 export default function Post() {
   const { id } = useParams();
-
-  const [name, setName] = useState("");
-  const [comment, setComment] = useState("");
-
-  const [comments, setComments] = useState([
-    {
-      name: "John Doe",
-      text: "Amazing article! I learned a lot from this post.",
-      time: "2 hours ago",
-      image: "https://i.pravatar.cc/150?img=1",
-    },
-    {
-      name: "Sarah Ahmed",
-      text: "Excellent explanation! Everything is easy to understand.",
-      time: "Yesterday",
-      image: "https://i.pravatar.cc/150?img=1",
-    },
-  ]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (!name || !comment) {
-      Swal.fire({
-        icon: "warning",
-        title: "Oops...",
-        text: "Please fill all fields!",
-      });
-      return;
+  const navigate = useNavigate();
+  const [post,setPost] = useState(null);
+  const [comments,setComments] = useState([]);
+  const [comment,setComment] = useState("");
+  const getPost = async()=>{
+    try{
+      const res = await axios.get(
+        `http://localhost:3000/blog/post/${id}`
+      );
+      if(res.data.success){
+        setPost(res.data.post);
+      }
+    }catch(error){
+      console.log(error);
     }
-
-    const newComment = {
-      name,
-      text: comment,
-      time: "Just now",
-    };
-
-    setComments([newComment, ...comments]);
-
-    setName("");
-    setComment("");
-
-    Swal.fire({
-      icon: "success",
-      title: "Comment Posted!",
-      text: "Your comment has been added successfully.",
-      confirmButtonColor: "#198754",
-    });
   };
+  const getComments = async()=>{
+    try{
+      const res = await axios.get(
+        `http://localhost:3000/comment/${id}`
+      );
+      if(res.data.success){
+        setComments(res.data.comments || []);
+      }
+    }catch(error){
+      console.log(error);
+    }
+  };
+  useEffect(()=>{
+    AOS.init({
+      duration:800,
+      once:true
+    });
+    getPost();
+    getComments();
+  },[id]);
+  const handleSubmit = async(e)=>{
+    e.preventDefault();
+    if(!comment.trim()){
+      return Swal.fire({
+        icon:"warning",
+        title:"Empty Comment",
+        text:"Please write something"
+      });
+    }
+    try{
+      const res = await axios.post(
+        "http://localhost:3000/comment/addComment",
+        {
+          postId:id,
+          comment
+        },
+        {
+          withCredentials:true
+        }
+      );
+      if(res.data.success){
+        Swal.fire({
+          icon:"success",
+          title:"Comment Added",
+          timer:1200,
+          showConfirmButton:false
+        });
+        setComment("");
+        getComments();
+      }
+    }catch(error){
+      Swal.fire({
+        icon:"error",
+        title:"Failed",
+        text:error.response?.data?.message || "Error"
+      });
+    }
+  };
+  if(!post){
+    return(
 
-  return (
-    <section
-      className="py-5"
-      style={{ background: "#121212", minHeight: "100vh" }}
-    >
-      <div className="container">
-        <div
-          className="card border-0 shadow-lg"
-          style={{
-            backgroundColor: "#1e1e1e",
-            borderRadius: "20px",
-            overflow: "hidden",
-          }}
-        >
-          {/* Featured Image */}
-          <img
-            src="https://i.ibb.co/8JhfhsG/81u-KLTXx-Ib-L-AC-UF894-1000-QL80.jpg"
-            className="card-img-top"
-            alt="Blog"
-            style={{ height: "450px", objectFit: "cover" }}
-          />
-
-          <div className="card-body p-5 text-white">
-            <span className="badge bg-success mb-3">Technology</span>
-
-            <h1 className="fw-bold mb-3">My First Blog</h1>
-
-            <div className="d-flex flex-wrap gap-4 mb-4 text-secondary">
-              <span>📅 July 17, 2026</span>
-              <span>👁 1.2k Views</span>
-              <span>📝 Post ID: {id}</span>
-            </div>
-
-            <hr className="border-secondary" />
-
-            <p className="fs-5 text-light lh-lg">
-              Welcome to my first blog! In this article, we'll explore how to
-              build modern web applications using React, Bootstrap, Node.js,
-              and MongoDB.
-            </p>
-
-            <button
-              className="btn btn-success mt-4 px-4"
-              onClick={() => window.history.back()}
-            >
-              ← Back to Posts
-            </button>
-
-            {/* Comment Form */}
-            <hr className="border-secondary my-5" />
-
-            <h3 className="fw-bold mb-4"> Leave a Comment</h3>
-
-            <form onSubmit={handleSubmit}>
-              <div className="mb-3">
-                <textarea
-                  rows="3"
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  className="form-control bg-dark text-white border-secondary"
-                  placeholder="Write your comment..."
-                ></textarea>
-              </div>
-
-              <button type="submit" className="btn btn-success px-4">
-                Post Comment
-              </button>
-            </form>
-
- {/* Comments List */}
-<hr className="border-secondary my-5" />
-
-<h3 className="fw-bold mb-4">
-  💬 Comments ({comments.length})
-</h3>
-
-{comments.map((c, index) => (
-  <div
-    key={index}
-    className="p-4 rounded mb-3"
-    style={{ backgroundColor: "#2b2b2b" }}
-  >
-    <div className="d-flex align-items-start">
-      {/* User Image */}
-      <img
-        src={c.image}
-        alt={c.name}
-        className="rounded-circle me-3"
-        style={{
-          width: "60px",
-          height: "60px",
-          objectFit: "cover",
-          border: "2px solid #198754",
-        }}
-      />
-
-      {/* Comment Content */}
-      <div className="flex-grow-1">
-        <div className="d-flex justify-content-between align-items-center">
-          <h5 className="text-success mb-1">{c.name}</h5>
-          <small className="text-secondary">{c.time}</small>
-        </div>
-
-        <p className="text-light mb-0 mt-2">{c.text}</p>
+      <div className="min-h-screen bg-black flex items-center justify-center text-white">
+        <h2 className="text-2xl">
+          Loading...
+        </h2>
       </div>
-    </div>
-  </div>
+
+ )}
+return(
+<section
+className="py-5"
+style={{
+background:"#111",
+minHeight:"100vh"
+}}>
+<div className="container">
+<div
+data-aos="fade-up"
+className="shadow-lg overflow-hidden"
+style={{
+background:"#1d1d1d",
+borderRadius:"25px"
+}}>
+<img
+data-aos="zoom-in"
+src={`http://localhost:3000/images/${post.image}`}
+alt={post.title}
+className="w-100"
+style={{
+height:"450px",
+objectFit:"cover"
+}}/>
+<div className="p-4 p-md-5 text-white">
+<h1 data-aos="fade-right"className="fw-bold display-5">{post.title}</h1>
+<div className="text-secondary mb-4">
+📅 {new Date(post.createdAt).toLocaleDateString()}
+</div>
+<hr/>
+<p data-aos="fade-up"className="fs-5 text-light">{post.desc}</p>
+<div data-aos="fade-up"className="mt-4 lh-lg">{post.content}</div>
+<button onClick={()=>navigate(-1)}className="btn btn-success mt-4 px-4">← Back</button>
+<hr className="my-5"/>
+<h3 data-aos="fade-right"className="fw-bold">💬 Leave a Comment</h3>
+<form data-aos="fade-up"onSubmit={handleSubmit}>
+<textarea className="form-control bg-dark text-white border-0 mt-3"rows="4"placeholder="Write your comment..."value={comment}onChange={(e)=>setComment(e.target.value)}/>
+<button className="btn btn-success mt-3 px-4">Post Comment</button>
+</form>
+<hr className="my-5"/>
+<h3 className="fw-bold">Comments ({comments.length})</h3>{comments.length===0 ?
+<p className="text-secondary mt-3">No comments yet</p>:comments.map((item)=>(<div data-aos="fade-left" key={item._id} className="mt-4 p-3 rounded-4 d-flex align-items-start" style={{background:"#292929"}}>
+<img src={item.userId?.imagePath ? `http://localhost:3000/images/${item.userId.imagePath}` : "https://cdn-icons-png.flaticon.com/512/149/149071.png"}alt="profile" className="rounded-circle me-3" style={{width:"60px",height:"60px",objectFit:"cover"}}/>
+<div>
+<h5 className="text-success fw-bold mb-1">{item.userId?.FullName || "User"}</h5>
+<p className="mb-2 text-white">{item.comment}</p>
+<small className="text-secondary">{new Date(item.createdAt).toLocaleDateString()}</small>
+</div>
+</div>
 ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+</div>
+</div>
+</div>
+</section>
+)}
