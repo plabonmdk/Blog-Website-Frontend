@@ -27,7 +27,7 @@ export default function ForgotPassword() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:3000/auth/forgot-password",
+        "https://blog-website-backend-one.vercel.app/auth/forgot-password",
         {
           email: normalizedEmail,
         },

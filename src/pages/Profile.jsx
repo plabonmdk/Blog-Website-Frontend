@@ -30,15 +30,15 @@ export default function Profile() {
   // Preview image
   const [preview, setPreview] = useState("");
 
-  // =========================
+  
   // Get Profile
-  // =========================
+ 
   const getProfile = async () => {
     try {
       setLoading(true);
 
       const res = await axios.get(
-        "http://localhost:3000/auth/profile",
+        "https://blog-website-backend-one.vercel.app/auth/profile",
         {
           withCredentials: true,
         }
@@ -74,7 +74,7 @@ export default function Profile() {
 
     setPreview(
       user.imagePath
-        ? `http://localhost:3000/images/${user.imagePath}`
+        ? `https://blog-website-backend-one.vercel.app/images/${user.imagePath}`
         : ""
     );
 
@@ -163,7 +163,7 @@ export default function Profile() {
       }
 
       const res = await axios.patch(
-        "http://localhost:3000/auth/profile/update",
+        "https://blog-website-backend-one.vercel.app/auth/profile/update",
         data,
         {
           withCredentials: true,
@@ -252,7 +252,7 @@ export default function Profile() {
                 <img
                   src={
                     user.imagePath
-                      ? `http://localhost:3000/images/${user.imagePath}`
+                      ? `https://blog-website-backend-one.vercel.app/images/${user.imagePath}`
                       : "https://i.pravatar.cc/300"
                   }
                   alt={user.FullName}

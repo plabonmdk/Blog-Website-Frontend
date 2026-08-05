@@ -98,7 +98,7 @@ export default function User() {
               <img
                 src={
                   user.imagePath
-                    ? `http://localhost:3000/images/${user.imagePath}`
+                    ? `https://blog-website-backend-one.vercel.app/images/${user.imagePath}`
                     : `https://ui-avatars.com/api/?name=${encodeURIComponent(
                         user.FullName
                       )}&background=2563eb&color=fff`

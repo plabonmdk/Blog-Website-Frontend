@@ -31,7 +31,7 @@ export default function UpdatePost() {
           image: null,
         });
 
-        setPreview(`http://localhost:3000/images/${post.image}`);
+        setPreview(`https://blog-website-backend-one.vercel.app/images/${post.image}`);
       }
     } catch (error) {
       console.log(error);

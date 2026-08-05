@@ -121,7 +121,7 @@ overflow:"hidden"
 
 <img
 
-src={`http://localhost:3000/images/${post.image}`}
+src={`https://blog-website-backend-one.vercel.app/images/${post.image}`}
 
 alt={post.title}
 

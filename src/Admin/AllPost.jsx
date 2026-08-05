@@ -103,7 +103,7 @@ export default function AllPost() {
             {/* Image */}
             <div className="overflow-hidden">
               <img
-                src={`http://localhost:3000/images/${post.image}`}
+                src={`https://blog-website-backend-one.vercel.app/images/${post.image}`}
                 alt={post.title}
                 className="h-60 w-full object-cover transition-transform duration-500 hover:scale-110"
               />

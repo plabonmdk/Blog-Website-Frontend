@@ -71,7 +71,7 @@ export default function AddPost() {
       postData.append("postimage", formData.image);
 
       const { data } = await axios.post(
-        "http://localhost:3000/blog/create",
+        "https://blog-website-backend-one.vercel.app/blog/create",
         postData,
         {
           headers: {

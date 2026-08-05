@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-export const BaseUrl = 'http://localhost:3000'
+export const BaseUrl = 'https://blog-website-backend-one.vercel.app'
 
 const instance = axios.create({
     baseURL:BaseUrl,

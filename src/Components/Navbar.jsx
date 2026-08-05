@@ -10,7 +10,7 @@ export default function Navbar() {
   const getUser = async () => {
     try {
       const { data } = await axios.get(
-        "http://localhost:3000/public/me",
+        "https://blog-website-backend-one.vercel.app/public/me",
         {
           withCredentials: true,
         }
@@ -33,7 +33,7 @@ export default function Navbar() {
   const handleLogout = async () => {
     try {
       const { data } = await axios.post(
-        "http://localhost:3000/auth/logout",
+        "https://blog-website-backend-one.vercel.app/auth/logout",
         {},
         {
           withCredentials: true,
@@ -78,7 +78,7 @@ export default function Navbar() {
           <img
             src={
               profileImage
-                ? `http://localhost:3000/images/${profileImage}`
+                ? `https://blog-website-backend-one.vercel.app/images/${profileImage}`
                 : "https://cdn-icons-png.flaticon.com/512/149/149071.png"
             }
             alt="Profile"

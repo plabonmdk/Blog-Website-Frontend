@@ -14,7 +14,7 @@ export default function Post() {
   const getPost = async()=>{
     try{
       const res = await axios.get(
-        `http://localhost:3000/blog/post/${id}`
+        `https://blog-website-backend-one.vercel.app/blog/post/${id}`
       );
       if(res.data.success){
         setPost(res.data.post);
@@ -26,7 +26,7 @@ export default function Post() {
   const getComments = async()=>{
     try{
       const res = await axios.get(
-        `http://localhost:3000/comment/${id}`
+        `https://blog-website-backend-one.vercel.app/comment/${id}`
       );
       if(res.data.success){
         setComments(res.data.comments || []);
@@ -54,7 +54,7 @@ export default function Post() {
     }
     try{
       const res = await axios.post(
-        "http://localhost:3000/comment/addComment",
+        "https://blog-website-backend-one.vercel.app/comment/addComment",
         {
           postId:id,
           comment
@@ -108,7 +108,7 @@ borderRadius:"25px"
 }}>
 <img
 data-aos="zoom-in"
-src={`http://localhost:3000/images/${post.image}`}
+src={`https://blog-website-backend-one.vercel.app/images/${post.image}`}
 alt={post.title}
 className="w-100"
 style={{
@@ -133,7 +133,7 @@ objectFit:"cover"
 <hr className="my-5"/>
 <h3 className="fw-bold">Comments ({comments.length})</h3>{comments.length===0 ?
 <p className="text-secondary mt-3">No comments yet</p>:comments.map((item)=>(<div data-aos="fade-left" key={item._id} className="mt-4 p-3 rounded-4 d-flex align-items-start" style={{background:"#292929"}}>
-<img src={item.userId?.imagePath ? `http://localhost:3000/images/${item.userId.imagePath}` : "https://cdn-icons-png.flaticon.com/512/149/149071.png"}alt="profile" className="rounded-circle me-3" style={{width:"60px",height:"60px",objectFit:"cover"}}/>
+<img src={item.userId?.imagePath ? `https://blog-website-backend-one.vercel.app/images/${item.userId.imagePath}` : "https://cdn-icons-png.flaticon.com/512/149/149071.png"}alt="profile" className="rounded-circle me-3" style={{width:"60px",height:"60px",objectFit:"cover"}}/>
 <div>
 <h5 className="text-success fw-bold mb-1">{item.userId?.FullName || "User"}</h5>
 <p className="mb-2 text-white">{item.comment}</p>

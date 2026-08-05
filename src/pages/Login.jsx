@@ -29,7 +29,7 @@ export default function Login() {
 
     try {
       const { data } = await axios.post(
-        "http://localhost:3000/auth/login",
+        "https://blog-website-backend-one.vercel.app/auth/login",
         formData,
         {
           withCredentials: true,
